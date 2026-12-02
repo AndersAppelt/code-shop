@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kodeværkstedet</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body data-screen="picker">
+  <header class="top">
+    <button type="button" id="back" class="back ws-only">← Projekter</button>
+    <h1 id="title">🏴‍☠️ Kodeværkstedet</h1>
+    <div class="views ws-only" role="group" aria-label="Visning">
+      <button type="button" data-view="code">Kode</button>
+      <button type="button" data-view="both">Begge</button>
+      <button type="button" data-view="browser">Browser</button>
+    </div>
+    <button type="button" id="run" class="run ws-only" title="Kør JavaScript (Ctrl+Enter)">▶ Kør</button>
+    <button type="button" id="publish" class="publish ws-only">🏴‍☠️ Udgiv</button>
+  </header>
+
+  <div class="picker-screen">
+    <div class="hero">
+      <div class="hero-inner">
+        <p class="hero-kicker">Coding Pirates</p>
+        <h2 class="hero-title">Ahoj, pirat! Hvad vil du bygge i dag?</h2>
+        <p class="hero-text">Vælg et projekt herunder. Din kode bliver gemt automatisk, så du kan fortsætte, hvor du slap.</p>
+      </div>
+      <svg class="hero-waves" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 80 360 0 540 30 S 900 80 1080 40 S 1320 10 1440 35 V80 H0Z"/></svg>
+    </div>
+    <section id="picker" class="picker" aria-label="Vælg et projekt"></section>
+  </div>
+
+  <main class="work">
+    <aside class="guide" aria-label="Guide">
+      <div class="guide-head">
+        <span id="step-count"></span>
+        <ol id="dots" class="dots"></ol>
+      </div>
+      <h2 id="step-title"></h2>
+      <div id="step-text" class="step-text"></div>
+      <button type="button" id="read" class="read">🔊 Læs op</button>
+      <details id="hint-box">
+        <summary>Vis hjælp</summary>
+        <pre id="hint"></pre>
+      </details>
+      <p id="step-status" class="step-status" aria-live="polite"></p>
+      <div class="guide-nav">
+        <button type="button" id="prev">← Forrige</button>
+        <button type="button" id="next">Næste →</button>
+      </div>
+      <button type="button" id="reset" class="reset">Start forfra</button>
+    </aside>
+
+    <section class="code-pane" aria-label="Kode">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-file="html">HTML</button>
+        <button type="button" role="tab" data-file="css">CSS</button>
+        <button type="button" role="tab" data-file="js">JavaScript</button>
+      </div>
+      <div class="editors"></div>
+    </section>
+
+    <section class="browser-pane" aria-label="Browser">
+      <iframe id="preview" title="Din side" sandbox="allow-scripts allow-modals"></iframe>
+      <div class="console">
+        <div class="console-head">
+          <span>Konsol</span>
+          <span id="js-status" class="js-status"></span>
+          <button type="button" id="fullscreen" title="Vis din side på hele skærmen. Tryk Esc for at komme tilbage.">⛶ Fuld skærm</button>
+          <button type="button" id="clear">Ryd</button>
+        </div>
+        <ol id="console-lines" aria-live="polite"></ol>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="publish-dialog">
+    <form method="dialog">
+      <h2>Udgiv dit projekt</h2>
+      <p>Dit projekt bliver gemt som en zip-fil. Giv den til din underviser, som tjekker den og lægger den på internettet.</p>
+      <label>Dit kaldenavn <input name="nickname" required maxlength="30" autocomplete="off"></label>
+      <p class="small">Brug ikke dit rigtige fulde navn.</p>
+      <div class="actions">
+        <button type="submit" value="cancel" formnovalidate>Annuller</button>
+        <button type="submit" value="ok" class="run">Download</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
